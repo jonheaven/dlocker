@@ -216,6 +216,10 @@ They were built with a separate library, and the opening transaction was run thr
 passes at the date and fails one second early, with a height for a date, with a final sequence number, and with
 the wrong key.
 
+The format has also been through a full year on two Dogecoin Core 1.14.9 regtest nodes under mainnet relay rules, with the
+clocks moved forward. Opening was refused a day early, with a false date, and in the first second of the date itself. Ten
+minutes later the coins came back whole.
+
 One of them, for the owner key hash `fc7250a211deddc70ee5a2738de5f07817351cef`:
 
 | | |
