@@ -59,6 +59,10 @@ Past that date nothing could ever open it, so the format refuses it.
 
 **Can I add time to a lock?** Not to one already made. When it opens, lock it again.
 
+**Can I lock DRC-20 tokens?** Yes, with two tickets: one takes the tokens in, one is left inside to bring them out. The
+steps are in [section 5.1 of the spec](spec.md#51-drc-20-tokens). Never lock a transfer ticket like a picture: the tokens
+would stay behind.
+
 **Can I open part of it?** A lock opens all at once. Make several locks for several dates.
 
 **What if I lose my wallet?** Restore it from its recovery phrase and open the lock as usual. Without the phrase the

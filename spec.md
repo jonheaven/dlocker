@@ -1,11 +1,11 @@
 # ÐLocker: time locks on Dogecoin
 
-Version 1.0. License: CC0. Reference code: [reference/lock.mjs](reference/lock.mjs). Test vectors:
+Version 1.1 (adds DRC-20 tokens, §5.1. The lock itself is unchanged). License: CC0. Reference code: [reference/lock.mjs](reference/lock.mjs). Test vectors:
 [vectors/conformance.json](vectors/conformance.json).
 
 You put DOGE, a Doginal or a token behind a date. Until that date nobody can move it, including you. After
-it, only your key can. Dogecoin itself enforces this. No company, website or indexer is involved, and there
-is no key or setting that opens a lock early.
+it, only your key can. Dogecoin itself enforces this. No company or website is involved, and there is no key
+or setting that opens a lock early. What a *token* lock holds is counted by that token's indexers, as always.
 
 Nothing new is needed from Dogecoin. A lock is a standard P2SH output using `OP_CHECKLOCKTIMEVERIFY`
 ([BIP65](https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki)), enforced on mainnet since block
@@ -131,7 +131,8 @@ A lock not yet in a block can still vanish. Show it as pending, and give it no r
 reorganisation, undo and redo like any other index state.
 
 **What a lock holds** comes from an index of that asset, asked about that exact output: an ord-compatible index
-for a Doginal, a Dunes index for a Dune. It MUST NOT come from the note, the maker or a link.
+for a Doginal, a Dunes index for a Dune. It MUST NOT come from the note, the maker or a link. DRC-20 balances
+belong to addresses, not outputs: see §5.1.
 
 ## 5. Making a lock
 
@@ -144,9 +145,48 @@ carries something else as a fee coin.
 **A Dune.** Send the balance to the lock output with a normal Dunes edict. Its `OP_RETURN` takes the place of
 the note (§3).
 
+**DRC-20 tokens.** They do not sit in a coin, so they need two tickets. See §5.1.
+
 **The fee.** Miners want `ceil(bytes × 0.01 Ð/kB)`, plus 0.01 Ð for each spendable output under 0.01 Ð. No output
 may be under 0.001 Ð. Locking a Doginal that sits on 0.001 Ð, with one fee coin and change, is about 410 bytes:
 0.0141 Ð. Without the extra 0.01 Ð it can wait forever.
+
+### 5.1 DRC-20 tokens
+
+DRC-20 indexers keep a balance per address. Only a transfer inscription (a *ticket*) moves it, and only the first
+time it is sent. **Never lock a ticket the way you lock a Doginal.** Sending it into the lock moves the tokens to the
+lock address and uses the ticket up, so opening the lock returns a used ticket and leaves the tokens behind.
+
+A DRC-20 lock therefore has a way in and a way out:
+
+| # | Transaction | What it does |
+| --- | --- | --- |
+| 1, 2 | Commit and reveal of **ticket in** | A transfer inscription for the amount, on the owner's address |
+| 3 | **The lock** | Ticket in is input 0, the lock is output 0, plus the note (§3). The lock address now holds the tokens. This is the lock's transaction id |
+| 4, 5 | Commit and reveal of **ticket out** | A transfer inscription for the same amount, sent straight to the same lock address. It has no note of its own |
+
+Rules for software that makes one:
+
+- Both tickets use the same `tick` and `amt`. The owner's *available* balance MUST cover the amount.
+- Ticket out counts only if the lock address already has the tokens when it is read. So each transaction MUST spend an
+  output of the one before it, which makes this the only order a block can hold them in.
+- All five SHOULD be signed, and saved, before the first is sent. Resending the rest finishes a lock that stopped halfway.
+- The two tickets and the lock each make an output under 0.01 Ð and pay the extra 0.01 Ð for it (see The fee).
+
+**Opening.** Spend ticket out as in §6, to the owner's own address, at the same value. The owner is credited. Software
+SHOULD spend the lock's own output in the same transaction, coin *k* to output *k*, so the lock is marked opened too.
+
+**If ticket out is missing**, or does not cover the balance, inscribe a new one to the lock address for what is
+*available* there. Anyone can pay for it and it can be done at any time, before or after the date. The same step rescues
+a ticket that was locked as if it were a Doginal.
+
+**Showing one.** A lock whose input 0 is the first move of a DRC-20 ticket is a token lock. Show the balance a DRC-20
+index gives for the lock address, never the ticket's text on its own, since a ticket may have been void. Do not count
+it, or its tickets, as a Doginal. Several locks with the same owner and locktime share one address, and so one balance.
+
+**What the chain does and does not enforce.** Dogecoin enforces the date: nothing can leave the lock address before it.
+The balance itself is what DRC-20 indexers agree on, as with all DRC-20 tokens. Tell people so. No indexer needs a new
+rule for any of this.
 
 ## 6. Opening a lock
 

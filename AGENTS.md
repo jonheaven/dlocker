@@ -21,6 +21,9 @@ make someone's coins impossible to move, for ever.
 6. **What a lock holds comes from an asset index**, never from the maker, the link or the note.
 7. **Fees:** `ceil(bytes × 0.01 Ð/kB)` plus 0.01 Ð per spendable output under 0.01 Ð. Nothing under 0.001 Ð.
 
+8. **A DRC-20 transfer ticket is not art.** Locking one moves the tokens in with no way out. Refuse it, and follow §5.1:
+   ticket in, lock, ticket out, each spending the one before.
+
 ## Things that look like improvements and are not
 
 - A second key "in case the owner needs help". Then it is not a lock.
