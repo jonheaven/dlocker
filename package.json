@@ -1,0 +1,14 @@
+{
+  "name": "dlocker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ÐLocker: time locks on Dogecoin. Spec, checker and test vectors",
+  "scripts": {
+    "test": "node --test reference/",
+    "check": "node reference/check-lock.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

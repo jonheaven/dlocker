@@ -1,0 +1,168 @@
+{
+  "about": "ÐLocker test vectors. The owner key is 32 bytes of 0x11, for tests only. Scripts, addresses and signed transactions were built with bitcore-lib-doge, not with the reference code.",
+  "owner": {
+    "secret": "1111111111111111111111111111111111111111111111111111111111111111",
+    "publicKey": "034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa",
+    "keyHash": "fc7250a211deddc70ee5a2738de5f07817351cef",
+    "address": "DU9umLs2Ze8eNRo69wbSj5HeufphJawFPh"
+  },
+  "scripts": [
+    {
+      "locktime": 1829520000,
+      "why": "2027-12-23, a normal date",
+      "script": "0480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a91438f3aab011c60b1e5ca35a505f66638153ac282287",
+      "address": "9wdQQPrHm1mhNBVe1XbU2DK6vGYQwoqzm9",
+      "note": "6a1c434c545680420c6dfc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 500000000,
+      "why": "the first value that is a time",
+      "script": "040065cd1db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a9145f9db8be8581cb8050c373570c09951f3586972987",
+      "address": "A19qoJjGk3fFgrVtkeV7FQSJwvuKMrdADj",
+      "note": "6a1c434c54560065cd1dfc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 2147483647,
+      "why": "the last 4-byte time",
+      "script": "04ffffff7fb17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914ed7a25eb02eb4a6fd5379ba963bed94966c5b2ed87",
+      "address": "AE5w8rTW87MHukizFKjzCzrPDF2BH1Rsfa",
+      "note": "6a1c434c5456ffffff7ffc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 2147483648,
+      "why": "2038 on: the number takes 5 bytes",
+      "script": "050000008000b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a9145de6a14719a733287a822c3ac5cf6dc8e7adf41987",
+      "address": "9zzmngYo6T8vxsJ61Vch91xNjWnBLrkNch",
+      "note": "6a1c434c545600000080fc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 4294967294,
+      "why": "the last usable time",
+      "script": "05feffffff00b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914877c7ca2807736045a31aa19ba2d9435f061aa2e87",
+      "address": "A4nf1nVTgEB1Gqqtqnrj87FyY2fmsJpd9n",
+      "note": "6a1c434c5456fefffffffc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 499999999,
+      "why": "the last block height",
+      "script": "04ff64cd1db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914eafa5fde05cd9f61446f8748922f3eb19f87d1b987",
+      "address": "ADriibsRrKYz5ZWHcArtN33hyV4sahzdps",
+      "note": "6a1c434c5456ff64cd1dfc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 8388607,
+      "why": "a 3-byte height",
+      "script": "03ffff7fb17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914e8624a1407acf9258ecf32861e85a058717163b787",
+      "address": "ADd1BACYVAqFVeWoUBJQejizqJzmytNSbm",
+      "note": "6a1c434c5456ffff7f00fc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 8388608,
+      "why": "a 4-byte height",
+      "script": "0400008000b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a9141302e19d6411f8f965599d28525e2b6ba01bde9387",
+      "address": "9tAnxENLRxZTtqMnNLwRxgKVJ33sXC8yqE",
+      "note": "6a1c434c545600008000fc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 32768,
+      "why": "needs a zero byte so it is not negative",
+      "script": "03008000b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914ee4c79d3b2471b9d5d9a29200b22b9c272ea634d87",
+      "address": "AEAH6gaHvQ7LGCJS2APfR5uMyg7nN4asc2",
+      "note": "6a1c434c545600800000fc7250a211deddc70ee5a2738de5f07817351cef"
+    },
+    {
+      "locktime": 17,
+      "why": "the smallest allowed",
+      "script": "0111b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac",
+      "output": "a914a05826aa572a9e9cb1599abe657878d47b1c6b9b87",
+      "address": "A746NvYdWB7pok2bMdL4nGu8sdr91b6GAt",
+      "note": "6a1c434c545611000000fc7250a211deddc70ee5a2738de5f07817351cef"
+    }
+  ],
+  "notes": {
+    "accepted": [
+      {
+        "why": "one push",
+        "script": "6a1c434c545680420c6dfc7250a211deddc70ee5a2738de5f07817351cef"
+      },
+      {
+        "why": "the same bytes in three pushes",
+        "script": "6a04434c54560480420c6d14fc7250a211deddc70ee5a2738de5f07817351cef"
+      },
+      {
+        "why": "the whole lock script instead of a note",
+        "script": "6a200480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+      }
+    ],
+    "rejected": [
+      {
+        "why": "wrong first letters",
+        "script": "6a1c584c545680420c6dfc7250a211deddc70ee5a2738de5f07817351cef"
+      },
+      {
+        "why": "one byte short",
+        "script": "6a1b434c545680420c6dfc7250a211deddc70ee5a2738de5f07817351c"
+      },
+      {
+        "why": "locktime 0xffffffff can never be reached",
+        "script": "6a1c434c5456fffffffffc7250a211deddc70ee5a2738de5f07817351cef"
+      },
+      {
+        "why": "not an OP_RETURN",
+        "script": "a91438f3aab011c60b1e5ca35a505f66638153ac282287"
+      }
+    ]
+  },
+  "rejectedScripts": [
+    {
+      "why": "the locktime has a needless zero byte",
+      "script": "0580420c6d00b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+    },
+    {
+      "why": "an extra opcode at the end",
+      "script": "0480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac51"
+    },
+    {
+      "why": "no CHECKLOCKTIMEVERIFY, so nothing is locked",
+      "script": "76a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+    },
+    {
+      "why": "CHECKSEQUENCEVERIFY instead, which Dogecoin does not enforce",
+      "script": "0480420c6db27576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+    },
+    {
+      "why": "a height below 17",
+      "script": "0110b17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+    }
+  ],
+  "lockTx": {
+    "about": "An inscription coin of 0.001 DOGE (input 0) locked in output 0. Its inputs do not exist on chain.",
+    "raw": "0100000002aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa000000006a47304402200bb6f4e7cf57d0e40c4be718a720aad7a7301fed9f8aea630272a35c66d51f670220289457b16195a7e877905ecdce3f33b9636073a9aa3621ec25b57adc1e3d5a9a0121034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aaffffffffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb010000006b48304502210090f5e965dd1aad3f66f45bcd5e6b57f8730c2d10ad2bcfc748eca94e23c0909e02202c52e3fdf77415ce3a5e33b06f5be75ae8b23abed7794c8b62bf39f54c35769b0121034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aaffffffff03a08601000000000017a91438f3aab011c60b1e5ca35a505f66638153ac28228700000000000000001e6a1c434c545680420c6dfc7250a211deddc70ee5a2738de5f07817351cefa0fdde05000000001976a914fc7250a211deddc70ee5a2738de5f07817351cef88ac00000000",
+    "txid": "39073fc44731d177df0aead54f933bf08348f6a2b19940660e78425492715b19",
+    "lock": {
+      "vout": 0,
+      "value": "100000",
+      "locktime": 1829520000,
+      "script": "0480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+    }
+  },
+  "unlockTx": {
+    "about": "Opens it after the date. Passes the script interpreter; changed to be a second early, or to the final sequence number, or signed by another key, it fails.",
+    "raw": "0100000002195b71925442780e664099b1a2f64883f03b934fd5ea0adf77d13147c43f0739000000008b4730440220299b79838a82152a1ec829625a6baabbcecae90f6678b2cf5878d99933ee3872022037318f2167e3ea13bf382bfd95f2139c0c02b34f27e91520af9fdefbf72f29800121034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aa200480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88acfeffffffcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc000000006b483045022100e6099bc69ae585d56531df5e9277a00955bab658e2774b29936748493a0b71090220450f1c7cafcf10f1e178b2607791c434b0ed5bc67558898c186ef3b154425f570121034f355bdcb7cc0af728ef3cceb9615d90684bb5b2ca5f859ab0f0b704075871aaffffffff02a0860100000000001976a914fc7250a211deddc70ee5a2738de5f07817351cef88ac20a10700000000001976a914fc7250a211deddc70ee5a2738de5f07817351cef88ac80420c6d",
+    "spends": {
+      "txid": "39073fc44731d177df0aead54f933bf08348f6a2b19940660e78425492715b19",
+      "vout": 0,
+      "output": "a91438f3aab011c60b1e5ca35a505f66638153ac282287"
+    },
+    "reveals": "0480420c6db17576a914fc7250a211deddc70ee5a2738de5f07817351cef88ac"
+  }
+}
