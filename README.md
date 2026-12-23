@@ -25,6 +25,20 @@ It needs Node 18 or newer, installs nothing, and works offline. It prints who ca
 command to ask your own node whether it is still locked. To do it by hand, follow
 [section 7 of the spec](spec.md#7-checking-a-lock-yourself).
 
+### Try to break it
+
+```
+node reference/try-early.mjs <raw transaction hex, or a file with it in>
+```
+
+This prints two attempts to open the lock early, ready to hand to your own node. No key is needed: a node checks the date
+before the signature. Both carry no signature and a key of zeros, so they can never open anything, not even after the date.
+
+| Attempt | What Dogecoin Core 1.14.9 answers |
+| --- | --- |
+| With the real date | `non-final` |
+| Pretending the date has passed | `Locktime requirement not satisfied` |
+
 ## Build it into your app
 
 1. Read [spec.md](spec.md). The whole format is one script and one 28-byte note.

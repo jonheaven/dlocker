@@ -72,3 +72,16 @@ test('a cut-off transaction is refused', () => {
   assert.throws(() => parseTx(buf(v.lockTx.raw.slice(0, -2))));
   assert.throws(() => parseTx(buf(`${v.lockTx.raw}00`)));
 });
+
+test('an early try can never open anything: no signature, and a key that is not the owner\'s', async () => {
+  const { earlyTries } = await import('./try-early.mjs');
+  const [lock] = locksIn(parseTx(buf(v.lockTx.raw)));
+  const [honest, lying] = earlyTries(lock, lock.locktime - 86_400).map((t) => parseTx(buf(t.hex)));
+  assert.equal(honest.locktime, lock.locktime);
+  assert.ok(lying.locktime < lock.locktime);
+  for (const tx of [honest, lying]) {
+    assert.deepEqual([tx.inputs[0].txid, tx.inputs[0].vout], [lock.txid, lock.vout]);
+    assert.equal(tx.inputs[0].scriptSig.subarray(0, 35).toString('hex'), `0021${'00'.repeat(33)}`);
+    assert.ok(scriptRevealedBy(tx.inputs[0], lockOutputScript(lock.script)).equals(lock.script));
+  }
+});
