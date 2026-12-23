@@ -54,6 +54,9 @@ the date.
 **Can the site, or a hacker of the site, open a lock early?** No. There is no such key. The rule is checked by every
 Dogecoin node.
 
+**How long can a lock be?** As long as Dogecoin can count: until February 2106. Your app can offer any lengths it likes.
+Past that date nothing could ever open it, so the format refuses it.
+
 **Can I add time to a lock?** Not to one already made. When it opens, lock it again.
 
 **Can I open part of it?** A lock opens all at once. Make several locks for several dates.

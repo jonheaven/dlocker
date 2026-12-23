@@ -63,7 +63,10 @@ Software that makes locks:
 - MUST refuse an owner address that is not P2PKH. A lock to the hash inside a script address (`9…` or `A…`)
   **can never be opened by anyone**.
 - MUST refuse a locktime that has already passed.
-- MUST show the owner the final date before they sign, and SHOULD ask twice for anything over five years.
+- MUST refuse a locktime above 4,294,967,294 (7 February 2106, 06:28:14 UTC). A transaction has only 4 bytes for the
+  time, so coins locked past that **can never be opened by anyone**.
+- MUST show the owner the final date before they sign.
+- MAY offer any lengths it likes, up to that last date. This spec sets no other limit.
 - SHOULD use a date, not a height, when the lock is for people to read.
 
 ## 3. The note
